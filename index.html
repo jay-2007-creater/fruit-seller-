@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FreshGrove — Premium Fruit Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green: #2d6a4f;
+    --green-light: #52b788;
+    --green-pale: #d8f3dc;
+    --orange: #f4845f;
+    --orange-light: #fce8df;
+    --cream: #fdfaf5;
+    --dark: #1a1a1a;
+    --gray: #6b7280;
+    --border: #e8e0d4;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--dark); }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(253,250,245,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6%; height: 64px;
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--green); font-weight: 700; text-decoration: none; }
+  .logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--dark); font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--green); }
+  .cart-btn {
+    background: var(--green); color: #fff; border: none; border-radius: 24px;
+    padding: 8px 20px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    transition: background .2s, transform .1s;
+  }
+  .cart-btn:hover { background: var(--green-light); transform: scale(1.02); }
+  .cart-count {
+    background: var(--orange); color: #fff; border-radius: 50%;
+    width: 20px; height: 20px; font-size: 0.75rem; display: flex;
+    align-items: center; justify-content: center; font-weight: 700;
+  }
+  .nav-actions { display: flex; align-items: center; gap: 16px; }
+  .search-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-bar input {
+    padding: 8px 16px 8px 36px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 200px;
+  }
+  .search-bar input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 2px var(--green-pale);
+  }
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    font-size: 0.9rem;
+    color: var(--gray);
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 6% 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    min-height: 88vh;
+  }
+  .hero-text h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 4.2rem); line-height: 1.15; font-weight: 700; margin-bottom: 20px; }
+  .hero-text h1 em { color: var(--green); font-style: normal; }
+  .hero-text p { font-size: 1.1rem; color: var(--gray); line-height: 1.7; max-width: 420px; margin-bottom: 36px; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green); color: #fff; padding: 14px 32px;
+    border-radius: 32px; text-decoration: none; font-weight: 500;
+    font-size: 1rem; transition: background .2s, transform .15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: var(--green); border: 2px solid var(--green);
+    padding: 12px 28px; border-radius: 32px; text-decoration: none;
+    font-weight: 500; font-size: 1rem; transition: all .2s; display: inline-block;
+  }
+  .btn-secondary:hover { background: var(--green-pale); }
+  .hero-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .hero-card {
+    background: #fff; border-radius: 20px; padding: 28px 20px;
+    text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    border: 1px solid var(--border); transition: transform .2s, box-shadow .2s;
+  }
+  .hero-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+  .hero-card:nth-child(2) { margin-top: 32px; }
+  .hero-card:nth-child(4) { margin-top: -16px; }
+  .hero-card .emoji { font-size: 3rem; margin-bottom: 12px; }
+  .hero-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 4px; }
+  .hero-card .price { color: var(--green); font-weight: 600; font-size: 0.95rem; }
+
+  /* STATS */
+  .stats {
+    background: var(--green); color: #fff;
+    display: flex; justify-content: space-around;
+    padding: 40px 6%; flex-wrap: wrap; gap: 24px;
+  }
+  .stat { text-align: center; }
+  .stat strong { font-family: 'Playfair Display', serif; font-size: 2.2rem; display: block; }
+  .stat span { font-size: 0.9rem; opacity: 0.85; }
+
+  /* SECTION COMMON */
+  section { padding: 80px 6%; }
+  .section-header { text-align: center; margin-bottom: 52px; }
+  .section-tag { background: var(--green-pale); color: var(--green); font-size: 0.8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 6px 16px; border-radius: 20px; display: inline-block; margin-bottom: 14px; }
+  .section-header h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); margin-bottom: 14px; }
+  .section-header p { color: var(--gray); max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+  /* FRUIT GRID */
+  .fruits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; }
+  .fruit-card {
+    background: #fff; border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--border); transition: transform .2s, box-shadow .2s;
+  }
+  .fruit-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .fruit-img {
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; background: var(--orange-light);
+  }
+  .fruit-card:nth-child(2n) .fruit-img { background: var(--green-pale); }
+  .fruit-card:nth-child(3n) .fruit-img { background: #fef9c3; }
+  .fruit-card:nth-child(5n) .fruit-img { background: #fce7f3; }
+  .fruit-info { padding: 18px; }
+  .fruit-info h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 4px; }
+  .fruit-info .origin { color: var(--gray); font-size: 0.82rem; margin-bottom: 12px; }
+  .fruit-footer { display: flex; align-items: center; justify-content: space-between; }
+  .fruit-price { font-size: 1.15rem; font-weight: 600; color: var(--green); }
+  .fruit-price span { font-size: 0.8rem; color: var(--gray); font-weight: 400; }
+  .add-btn {
+    background: var(--green); color: #fff; border: none; border-radius: 50%;
+    width: 36px; height: 36px; font-size: 1.3rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, transform .15s;
+  }
+  .add-btn:hover { background: var(--green-light); transform: scale(1.1); }
+  .badge { background: var(--orange); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-left: 8px; vertical-align: middle; }
+
+  /* DELIVERY */
+  .delivery-section { background: #fff; }
+  .delivery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
+  .delivery-card {
+    background: var(--cream); border-radius: 16px; padding: 28px 24px;
+    border: 1px solid var(--border); text-align: center;
+  }
+  .delivery-icon { font-size: 2.4rem; margin-bottom: 14px; }
+  .delivery-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 8px; }
+  .delivery-card p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+
+  /* ORDER */
+  .order-section { background: var(--green-pale); }
+  .order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  #cart-items { min-height: 200px; }
+  .cart-item {
+    display: flex; align-items: center; gap: 14px; padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cart-item-emoji { font-size: 2rem; width: 48px; text-align: center; }
+  .cart-item-info { flex: 1; }
+  .cart-item-info h4 { font-size: 0.95rem; font-weight: 500; }
+  .cart-item-info p { font-size: 0.85rem; color: var(--gray); }
+  .qty-btns { display: flex; align-items: center; gap: 8px; }
+  .qty-btn {
+    background: #fff; border: 1px solid var(--border); color: var(--dark);
+    width: 28px; height: 28px; border-radius: 8px; cursor: pointer;
+    font-size: 1rem; display: flex; align-items: center; justify-content: center;
+    transition: background .15s;
+  }
+  .qty-btn:hover { background: var(--green-pale); }
+  .qty-num { font-weight: 600; min-width: 20px; text-align: center; }
+  .cart-empty { color: var(--gray); text-align: center; padding: 40px 0; font-size: 0.95rem; }
+  .cart-total { display: flex; justify-content: space-between; padding: 16px 0; font-weight: 600; font-size: 1.05rem; border-top: 2px solid var(--border); margin-top: 8px; }
+  .order-form-box { background: #fff; border-radius: 20px; padding: 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+  .order-form-box h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .form-group label { font-size: 0.85rem; font-weight: 500; color: var(--dark); }
+  .form-group input, .form-group select, .form-group textarea {
+    border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; background: var(--cream);
+    transition: border-color .2s; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green); }
+  .form-group textarea { resize: vertical; height: 80px; }
+  .submit-btn {
+    width: 100%; background: var(--green); color: #fff; border: none;
+    border-radius: 12px; padding: 14px; font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 8px;
+    transition: background .2s, transform .1s;
+  }
+  .submit-btn:hover { background: var(--green-light); transform: translateY(-1px); }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  
+  .contact-info-box h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 20px; }
+  .contact-detail { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+  .contact-icon { font-size: 1.5rem; width: 44px; height: 44px; background: var(--green-pale); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-detail h4 { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+  .contact-detail p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+  .hours-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+  .hours-table td { padding: 6px 0; }
+  .hours-table td:last-child { text-align: right; color: var(--green); font-weight: 500; }
+  .map-placeholder {
+    background: var(--green-pale); border-radius: 20px; height: 320px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; border: 2px dashed var(--green-light);
+  }
+  .map-placeholder .map-emoji { font-size: 3rem; }
+  .map-placeholder p { color: var(--green); font-weight: 500; text-align: center; font-size: 0.95rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.75);
+    padding: 48px 6% 24px;
+  }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 32px; margin-bottom: 36px; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #fff; margin-bottom: 10px; }
+  .footer-logo span { color: var(--orange); }
+  .footer-desc { font-size: 0.88rem; max-width: 260px; line-height: 1.7; }
+  .footer-links h4 { color: #fff; font-size: 0.9rem; font-weight: 600; margin-bottom: 14px; }
+  .footer-links ul { list-style: none; }
+  .footer-links ul li { margin-bottom: 8px; }
+  .footer-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.88rem; transition: color .2s; }
+  .footer-links a:hover { color: var(--green-light); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center; font-size: 0.82rem; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 32px; right: 32px; background: var(--green);
+    color: #fff; padding: 14px 24px; border-radius: 12px; font-size: 0.95rem;
+    font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    transform: translateY(100px); opacity: 0;
+    transition: all .3s cubic-bezier(.34,1.56,.64,1); z-index: 999;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ORDER SUCCESS */
+  .order-success {
+    text-align: center; padding: 32px; display: none;
+  }
+  .order-success .big-emoji { font-size: 4rem; margin-bottom: 16px; }
+  .order-success h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--green); margin-bottom: 10px; }
+  .order-success p { color: var(--gray); }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 48px 5% 40px; gap: 40px; min-height: auto; }
+    .hero-visual { display: none; }
+    .order-grid, .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .stats { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Fresh<span>Grove</span></a>
+  <ul class="nav-links">
+    <li><a href="#fruits">Our Fruits</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#order">Order Now</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search fruits..." onkeyup="filterFruits()">
+    </div>
+    <button class="cart-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+      🛒 Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Farm Fresh Fruits <em>Delivered</em> To Your Door</h1>
+    <p>Handpicked from local farms every morning. Juicy, ripe, and full of goodness — we bring nature's best straight to you.</p>
+    <div class="hero-btns">
+      <a href="#fruits" class="btn-primary">Shop Fruits</a>
+      <a href="#delivery" class="btn-secondary">How It Works</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="emoji">🍓</div>
+      <h3>Strawberries</h3>
+      <div class="price">₹120/kg</div>
+    </div>
+    <div class="hero-card">
+      <div class="emoji">🥭</div>
+      <h3>Alphonso Mango</h3>
+      <div class="price">₹350/kg</div>
+    </div>
+    <div class="hero-card">
+      <div class="emoji">🍇</div>
+      <h3>Black Grapes</h3>
+      <div class="price">₹90/kg</div>
+    </div>
+    <div class="hero-card">
+      <div class="emoji">🍍</div>
+      <h3>Pineapple</h3>
+      <div class="price">₹80/pc</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><strong>50+</strong><span>Fruit Varieties</span></div>
+  <div class="stat"><strong>2hrs</strong><span>Same-Day Delivery</span></div>
+  <div class="stat"><strong>1200+</strong><span>Happy Customers</span></div>
+  <div class="stat"><strong>100%</strong><span>Fresh & Natural</span></div>
+</div>
+
+<!-- FRUITS -->
+<section id="fruits">
+  <div class="section-header">
+    <div class="section-tag">Our Selection</div>
+    <h2>Fresh Picks Today</h2>
+    <p>Every fruit is handpicked and quality-checked. Add to cart and place your order below.</p>
+  </div>
+  <div class="fruits-grid" id="fruitsGrid"></div>
+</section>
+
+<!-- DELIVERY -->
+<section id="delivery" class="delivery-section">
+  <div class="section-header">
+    <div class="section-tag">Delivery Info</div>
+    <h2>Fast & Fresh Delivery</h2>
+    <p>From our farm to your table in the freshest condition possible.</p>
+  </div>
+  <div class="delivery-grid">
+    <div class="delivery-card">
+      <div class="delivery-icon">⚡</div>
+      <h3>Same-Day Delivery</h3>
+      <p>Order before 10 AM and receive your fruits the same day by 5 PM.</p>
+    </div>
+    <div class="delivery-card">
+      <div class="delivery-icon">📍</div>
+      <h3>Local Delivery</h3>
+      <p>We deliver within 15 km radius. Free delivery on orders above ₹500.</p>
+    </div>
+    <div class="delivery-card">
+      <div class="delivery-icon">📦</div>
+      <h3>Eco Packaging</h3>
+      <p>All fruits are packed in biodegradable, food-safe packaging to stay fresh.</p>
+    </div>
+    <div class="delivery-card">
+      <div class="delivery-icon">✅</div>
+      <h3>Freshness Guarantee</h3>
+      <p>Not happy? We replace or refund — no questions asked.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order" class="order-section">
+  <div class="section-header">
+    <div class="section-tag">Place Your Order</div>
+    <h2>Order Fresh Today</h2>
+    <p>Review your cart and fill in your details to place an order.</p>
+  </div>
+  <div class="order-grid">
+    <!-- Cart -->
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:20px;">Your Cart</h3>
+      <div id="cart-items"><div class="cart-empty">🛒 Your cart is empty.<br>Add fruits from the menu above.</div></div>
+      <div class="cart-total" id="cart-total" style="display:none">
+        <span>Total</span><span id="total-price">₹0</span>
+      </div>
+    </div>
+    <!-- Form -->
+    <div class="order-form-box">
+      <h3>Delivery Details</h3>
+      <div id="orderFormContent">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Rahul"/></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Sharma"/></div>
+        </div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210"/></div>
+        <div class="form-group"><label>Delivery Address</label><textarea placeholder="House no., Street, Area, City..."></textarea></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Delivery Time</label>
+            <select>
+              <option>As soon as possible</option>
+              <option>Morning (7–10 AM)</option>
+              <option>Afternoon (12–3 PM)</option>
+              <option>Evening (4–7 PM)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Payment</label>
+            <select>
+              <option>Cash on Delivery</option>
+              <option>UPI / PhonePe / GPay</option>
+              <option>Bank Transfer</option>
+            </select>
+          </div>
+        </div>
+        <button class="submit-btn" onclick="placeOrder()">Place Order 🍎</button>
+      </div>
+      <div class="order-success" id="orderSuccess">
+        <div class="big-emoji">🎉</div>
+        <h3>Order Placed!</h3>
+        <p>Thank you! We'll confirm your order via phone shortly and deliver your fresh fruits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-tag">Find Us</div>
+    <h2>Get In Touch</h2>
+    <p>Visit our shop or reach out anytime — we're happy to help.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info-box">
+      <h3>We're always here for you</h3>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Our Shop</h4>
+          <p>24, Green Market Lane, Dadar West,<br>Mumbai, Maharashtra 400028</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Call / WhatsApp</h4>
+          <p>+91 98765 43210<br>We reply within minutes</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <h4>Email</h4>
+          <p>hello@freshgrove.in</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <h4>Opening Hours</h4>
+          <table class="hours-table">
+            <tr><td>Monday – Friday</td><td>6:00 AM – 8:00 PM</td></tr>
+            <tr><td>Saturday</td><td>6:00 AM – 9:00 PM</td></tr>
+            <tr><td>Sunday</td><td>7:00 AM – 6:00 PM</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <div class="map-emoji">🗺️</div>
+      <p><strong>FreshGrove</strong><br>24, Green Market Lane<br>Dadar West, Mumbai</p>
+      <a href="https://maps.google.com" target="_blank" class="btn-primary" style="margin-top:8px;font-size:0.9rem;padding:10px 24px;">Open in Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Fresh<span>Grove</span></div>
+      <p class="footer-desc">Farm fresh fruits delivered to your door. Handpicked daily for maximum freshness and flavour.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#fruits">Our Fruits</a></li>
+        <li><a href="#delivery">Delivery Info</a></li>
+        <li><a href="#order">Order Now</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><a href="mailto:hello@freshgrove.in">hello@freshgrove.in</a></li>
+        <li><a href="#">WhatsApp Us</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 FreshGrove. Made with 🍃 for fresh fruit lovers.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+const fruits = [
+  // Common Fruits with Web Images
+  { name: 'Apple', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Pink_lady_and_cross_section.jpg/500px-Pink_lady_and_cross_section.jpg', emoji: '🍎', origin: 'Himachal', price: 150, unit: 'kg' },
+  { name: 'Banana', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/de/Bananavarieties.jpg', emoji: '🍌', origin: 'Jalgaon', price: 60, unit: 'dozen' },
+  { name: 'Mango', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Mangos_-_single_and_halved.jpg/500px-Mangos_-_single_and_halved.jpg', emoji: '🥭', origin: 'Ratnagiri', price: 350, unit: 'kg' },
+  { name: 'Orange', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Orange-Fruit-Pieces.jpg/500px-Orange-Fruit-Pieces.jpg', emoji: '🍊', origin: 'Nagpur', price: 80, unit: 'kg' },
+  { name: 'Pineapple', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/%E0%B4%95%E0%B5%88%E0%B4%A4%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%95%E0%B5%8D%E0%B4%95.jpg/500px-%E0%B4%95%E0%B5%88%E0%B4%A4%E0%B4%9A%E0%B5%8D%E0%B4%9A%E0%B4%95%E0%B5%8D%E0%B4%95.jpg', emoji: '🍍', origin: 'Kerala', price: 80, unit: 'piece' },
+  { name: 'Grapes', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Grapes%2C_Rostov-on-Don%2C_Russia.jpg/500px-Grapes%2C_Rostov-on-Don%2C_Russia.jpg', emoji: '🍇', origin: 'Nashik', price: 90, unit: 'kg' },
+  { name: 'Watermelon', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg/500px-Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg', emoji: '🍉', origin: 'Local', price: 30, unit: 'kg' },
+  { name: 'Papaya', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Carica_papaya_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-029.jpg/500px-Carica_papaya_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-029.jpg', emoji: '🍈', origin: 'Local', price: 45, unit: 'kg' },
+  { name: 'Guava', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Guava_pink_fruit.jpg/500px-Guava_pink_fruit.jpg', emoji: '🍏', origin: 'Allahabad', price: 55, unit: 'kg' },
+  { name: 'Strawberry', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg/500px-Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg', emoji: '🍓', origin: 'Mahabaleshwar', price: 120, unit: 'kg' },
+  { name: 'Cherry', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Cherry_season_%2848216568227%29.jpg/500px-Cherry_season_%2848216568227%29.jpg', emoji: '🍒', origin: 'Kashmir', price: 300, unit: 'box' },
+  { name: 'Peach', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Illustration_Prunus_persica_clean_no_descr.jpg/500px-Illustration_Prunus_persica_clean_no_descr.jpg', emoji: '🍑', origin: 'Himachal', price: 150, unit: 'kg' },
+  { name: 'Pear', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Pears.jpg/500px-Pears.jpg', emoji: '🍐', origin: 'Himachal', price: 140, unit: 'kg' },
+  { name: 'Plum', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Plums_African_Rose_-_whole%2C_halved_and_slice.jpg/500px-Plums_African_Rose_-_whole%2C_halved_and_slice.jpg', emoji: '🍑', origin: 'Himachal', price: 160, unit: 'kg' },
+  { name: 'Kiwi', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Actinidia_fruits.jpg/500px-Actinidia_fruits.jpg', emoji: '🥝', origin: 'New Zealand', price: 200, unit: 'kg' },
+
+  // Citrus Fruits
+  { name: 'Lemon', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/P1030323.JPG/500px-P1030323.JPG', emoji: '🍋', origin: 'Local', price: 50, unit: 'kg', hidden: true },
+  { name: 'Lime', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Lime_Blossom.jpg/500px-Lime_Blossom.jpg', emoji: '🍋‍🟩', origin: 'Local', price: 60, unit: 'kg', hidden: true },
+  { name: 'Sweet Lime (Mosambi)', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/%28Citrus_limetta%29_Mosambi_at_a_market_in_Seethammadhara.jpg/500px-%28Citrus_limetta%29_Mosambi_at_a_market_in_Seethammadhara.jpg', emoji: '🍈', origin: 'Local', price: 70, unit: 'kg', hidden: true },
+  { name: 'Grapefruit', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Grapefruits_-_whole-halved-segments.jpg/500px-Grapefruits_-_whole-halved-segments.jpg', emoji: '🍊', origin: 'Local', price: 150, unit: 'kg', hidden: true },
+  { name: 'Tangerine', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/TangerineFruit.jpg/500px-TangerineFruit.jpg', emoji: '🍊', origin: 'Local', price: 100, unit: 'kg', hidden: true },
+  { name: 'Mandarin', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Citrus_reticulata_April_2013_Nordbaden.JPG/500px-Citrus_reticulata_April_2013_Nordbaden.JPG', emoji: '🍊', origin: 'Local', price: 110, unit: 'kg', hidden: true },
+
+  // Berries
+  { name: 'Blueberry', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Blueberries.jpg/500px-Blueberries.jpg', emoji: '🫐', origin: 'Imported', price: 400, unit: 'box', hidden: true },
+  { name: 'Blackberry', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Ripe%2C_ripening%2C_and_green_blackberries.jpg/500px-Ripe%2C_ripening%2C_and_green_blackberries.jpg', emoji: '🫐', origin: 'Imported', price: 450, unit: 'box', hidden: true },
+  { name: 'Raspberry', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Raspberry_-_halved_%28Rubus_idaeus%29.jpg/500px-Raspberry_-_halved_%28Rubus_idaeus%29.jpg', emoji: '🍓', origin: 'Imported', price: 500, unit: 'box', hidden: true },
+  { name: 'Cranberry', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cranberry_bog.jpg/500px-Cranberry_bog.jpg', emoji: '🍒', origin: 'Imported', price: 300, unit: 'box', hidden: true },
+  { name: 'Gooseberry (Amla)', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Stachelbeeren.jpg/500px-Stachelbeeren.jpg', emoji: '🟢', origin: 'Local Farms', price: 80, unit: 'kg', hidden: true },
+
+  // Tropical Fruits
+  { name: 'Coconut', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Cocos_nucifera_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-187.jpg/500px-Cocos_nucifera_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-187.jpg', emoji: '🥥', origin: 'Coastal', price: 50, unit: 'piece', hidden: true },
+  { name: 'Pomegranate', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Pomegranate_Juice_%282019%29.jpg/500px-Pomegranate_Juice_%282019%29.jpg', emoji: '🍎', origin: 'Solapur', price: 180, unit: 'kg', hidden: true },
+  { name: 'Jackfruit', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Jackfruit_hanging.JPG/500px-Jackfruit_hanging.JPG', emoji: '🍈', origin: 'Konkan', price: 100, unit: 'kg', hidden: true },
+  { name: 'Lychee', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Litchi_chinensis_fruits.JPG/500px-Litchi_chinensis_fruits.JPG', emoji: '🍒', origin: 'Bihar', price: 250, unit: 'kg', hidden: true },
+  { name: 'Dragon Fruit', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Pitaya_cross_section_ed2.jpg/500px-Pitaya_cross_section_ed2.jpg', emoji: '🐉', origin: 'Imported', price: 150, unit: 'piece', hidden: true },
+  { name: 'Passion Fruit', emoji: '🟡', origin: 'Local', price: 300, unit: 'kg', hidden: true },
+  { name: 'Sapota (Chikoo)', emoji: '🥔', origin: 'Dahanu', price: 60, unit: 'kg', hidden: true },
+  { name: 'Custard Apple (Sitaphal)', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Berthe_Hoola_van_Nooten53.jpg/500px-Berthe_Hoola_van_Nooten53.jpg', emoji: '🍏', origin: 'Konkan', price: 150, unit: 'kg', hidden: true },
+
+  // Melons
+  { name: 'Muskmelon', emoji: '🍈', origin: 'Local', price: 40, unit: 'kg', hidden: true },
+  { name: 'Cantaloupe', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Meloen_vrucht_met_bloem.jpg/500px-Meloen_vrucht_met_bloem.jpg', emoji: '🍈', origin: 'Local', price: 50, unit: 'kg', hidden: true },
+  { name: 'Honeydew Melon', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Honeydew.jpg/500px-Honeydew.jpg', emoji: '🍈', origin: 'Local', price: 60, unit: 'kg', hidden: true },
+
+  // Exotic Fruits
+  { name: 'Avocado', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Persea_americana_fruit_2.JPG/500px-Persea_americana_fruit_2.JPG', emoji: '🥑', origin: 'Imported', price: 150, unit: 'piece', hidden: true },
+  { name: 'Fig', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Ficus_carica_L%2C_1771.jpg/500px-Ficus_carica_L%2C_1771.jpg', emoji: '🟣', origin: 'Pune', price: 300, unit: 'kg', hidden: true },
+  { name: 'Date', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Dates005.jpg/500px-Dates005.jpg', emoji: '🤎', origin: 'Middle East', price: 400, unit: 'kg', hidden: true },
+  { name: 'Persimmon', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Fuyu_persimmon_fruits%2C_one_cut_open.jpg/500px-Fuyu_persimmon_fruits%2C_one_cut_open.jpg', emoji: '🍅', origin: 'Imported', price: 200, unit: 'kg', hidden: true },
+  { name: 'Star Fruit', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Averrhoa_carambola_ARS_k5735-7.jpg/500px-Averrhoa_carambola_ARS_k5735-7.jpg', emoji: '⭐', origin: 'Local', price: 150, unit: 'kg', hidden: true },
+  { name: 'Durian', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Durian_in_black.jpg/500px-Durian_in_black.jpg', emoji: '🦔', origin: 'Imported', price: 800, unit: 'kg', hidden: true },
+  { name: 'Rambutan', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Rambutan_white_background_alt.jpg/500px-Rambutan_white_background_alt.jpg', emoji: '🔴', origin: 'Imported', price: 400, unit: 'kg', hidden: true },
+  { name: 'Mangosteen', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Berthe_Hoola_van_Nooten48.jpg/500px-Berthe_Hoola_van_Nooten48.jpg', emoji: '🟣', origin: 'Imported', price: 500, unit: 'kg', hidden: true },
+  { name: 'Longan', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Longan_tree_at_Pine_Island_Nursery.jpg/500px-Longan_tree_at_Pine_Island_Nursery.jpg', emoji: '⚪', origin: 'Imported', price: 300, unit: 'kg', hidden: true },
+  { name: 'Mulberry', emoji: '🫐', origin: 'Mahabaleshwar', price: 200, unit: 'box', hidden: true },
+
+  // Indian Regional
+  { name: 'Jamun', emoji: '🟣', origin: 'Local', price: 200, unit: 'kg', hidden: true },
+  { name: 'Ber', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Ziziphus_jujuba.jpg/500px-Ziziphus_jujuba.jpg', emoji: '🍏', origin: 'Local', price: 80, unit: 'kg', hidden: true },
+  { name: 'Wood Apple (Bael)', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Bael_%28Aegle_marmelos%29_tree_at_Narendrapur_W_IMG_4116.jpg/500px-Bael_%28Aegle_marmelos%29_tree_at_Narendrapur_W_IMG_4116.jpg', emoji: '🥥', origin: 'Local', price: 60, unit: 'piece', hidden: true },
+  { name: 'Karonda', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Carissa_carandas_flowers.JPG/500px-Carissa_carandas_flowers.JPG', emoji: '🔴', origin: 'Local', price: 100, unit: 'kg', hidden: true },
+  { name: 'Tamarind (Imli)', imgUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Tamarindus_indica_pods.JPG/500px-Tamarindus_indica_pods.JPG', emoji: '🤎', origin: 'Local', price: 150, unit: 'kg', hidden: true }
+];
+
+let cart = {};
+
+function renderFruits() {
+  const grid = document.getElementById('fruitsGrid');
+  grid.innerHTML = fruits.map((f, i) => `
+    <div class="fruit-card">
+      <div class="fruit-img">${f.imgUrl ? `<img src="${f.imgUrl}" style="width:100%;height:100%;object-fit:cover;" alt="${f.name}">` : f.emoji}</div>
+      <div class="fruit-info">
+        <h3>${f.name}${f.badge ? `<span class="badge">${f.badge}</span>` : ''}</h3>
+        <div class="origin">📌 ${f.origin}</div>
+        <div class="fruit-footer">
+          <div class="fruit-price">₹${f.price} <span>/ ${f.unit}</span></div>
+          <button class="add-btn" onclick="addToCart(${i})" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addToCart(i) {
+  if (!cart[i]) cart[i] = { ...fruits[i], qty: 0 };
+  cart[i].qty++;
+  updateCart();
+  showToast(`${fruits[i].emoji} ${fruits[i].name} added to cart!`);
+}
+
+function changeQty(i, delta) {
+  if (!cart[i]) return;
+  cart[i].qty += delta;
+  if (cart[i].qty <= 0) delete cart[i];
+  updateCart();
+}
+
+function updateCart() {
+  const items = Object.entries(cart);
+  const cartDiv = document.getElementById('cart-items');
+  const totalDiv = document.getElementById('cart-total');
+  const count = items.reduce((s, [, v]) => s + v.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+
+  if (items.length === 0) {
+    cartDiv.innerHTML = '<div class="cart-empty">🛒 Your cart is empty.<br>Add fruits from the menu above.</div>';
+    totalDiv.style.display = 'none';
+    return;
+  }
+
+  let total = 0;
+  cartDiv.innerHTML = items.map(([i, item]) => {
+    total += item.price * item.qty;
+    return `
+      <div class="cart-item">
+        <div class="cart-item-emoji" style="overflow:hidden;border-radius:8px;">${item.imgUrl ? `<img src="${item.imgUrl}" style="width:100%;height:100%;object-fit:cover;" alt="${item.name}">` : item.emoji}</div>
+        <div class="cart-item-info">
+          <h4>${item.name}</h4>
+          <p>₹${item.price} / ${item.unit}</p>
+        </div>
+        <div class="qty-btns">
+          <button class="qty-btn" onclick="changeQty(${i}, -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  totalDiv.style.display = 'flex';
+  document.getElementById('total-price').textContent = `₹${total}`;
+}
+
+function placeOrder() {
+  if (Object.keys(cart).length === 0) { showToast('⚠️ Please add fruits to your cart first!'); return; }
+  document.getElementById('orderFormContent').style.display = 'none';
+  document.getElementById('orderSuccess').style.display = 'block';
+  cart = {};
+  updateCart();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function filterFruits() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  const grid = document.getElementById('fruitsGrid');
+  const cards = grid.getElementsByClassName('fruit-card');
+  for (let card of cards) {
+    const title = card.querySelector('h3').textContent.toLowerCase();
+    if (title.includes(query)) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  }
+}
+
+renderFruits();
+</script>
+</body>
+</html>
